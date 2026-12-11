@@ -1,0 +1,20 @@
+\section{Results}
+Table~\ref{tab:prelim} reports preliminary results from earlier development runs. Bits per character (bpc) is measured on 10 fixed everyday Kinyarwanda sentences excluded from training; lower is better.
+\begin{table}[ht]
+\caption{Preliminary Results of From-Scratch Models}
+\label{tab:prelim}
+\centering
+\begin{tabular}{lccccc}
+\hline
+Model & Params (M) & Vocab & Context & Weights (MB) & bpc \\
+\hline
+v2 & 9.7 & 8,000 & 128 & 38.7 & 1.768 \\
+v3 & 9.7 & 8,000 & 128 & 38.7 & 1.379 \\
+v4 & 9.7 & 8,000 & 128 & 38.7 & 1.423 \\
+v5 & 37.6 & 24,000 & 256 & 75.2 & 0.876 \\
+\hline
+\end{tabular}
+\end{table}
+The v5 model used 241.5 million training tokens, compared with 6.6 million for v3, and reached a held-out validation score of 1.102 bpc. Its fixed-sentence score was about 36\% lower than that of v3. Because model size, data, tokenizer and context length changed together, this difference cannot be attributed to any one factor. v5 weights are stored in 16-bit precision, so file sizes are not directly comparable across precisions.
+
+\tbd{controlled runs at four or more sizes, phone measurements, fit and forecast}

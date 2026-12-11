@@ -1,0 +1,15 @@
+\section{Data and Method}
+\subsection{Data}
+The largest corpus (v5) combines FineWeb-2 (ODC-By), HPLT2 (CC0), Kinyarwanda Wikipedia (CC BY-SA), a capped share of MADLAD (ODC-By), health text (CC BY 2.0) and our own news collection, giving 241.5 million training tokens. Cleaning removes markup, URLs, boilerplate, English and French lines, stray symbols, encoding damage, and duplicate lines and documents across sources. A random 1.5\% of documents is held out for validation. The earlier 9.7M-parameter models used a smaller corpus of 6.6 million tokens (news, web and textbook text) with 3\% of documents held out. Sources are web crawls, so terms must be checked before commercial use. \tbd{test split separate from validation, and token counts per source}
+\subsection{Models}
+We train at least three model sizes from scratch with the same tokenizer and data. The small models (v2--v4) are 9.7M-parameter decoder-only transformers with 6 pre-norm blocks, width 256, 8 heads, feed-forward width 1,024, context 128 and an 8,000-token BPE vocabulary. The larger model (v5) has 37.6M parameters, 8 layers, width 512, 8 heads, tied embeddings, context 256 and a 24,000-token byte-level BPE vocabulary, trained for 15,567 steps. \tbd{training settings (optimiser, learning rate, batch size), hardware, and additional controlled sizes with a shared tokenizer}
+\subsection{Measurements}
+For each model we record test perplexity, file size, peak memory and tokens per second. \tbd{phone model, runtime, quantisation and number of repeated runs}
+\subsection{Usability Thresholds}
+Thresholds are fixed before testing. \tbd{minimum speed, maximum memory and quality score, with justification}
+\subsection{Forecast}
+We fit test loss $L$ against parameter count $N$ as
+\begin{equation}
+L(N) = a N^{-b} + c ,
+\end{equation}
+where $a$, $b$ and $c$ are estimated from the measurements. This form has three unknowns, so at least four model sizes are needed to check the fit. The smallest $N$ meeting the quality threshold is then compared with projected device speed and memory. \tbd{source of device trend data and how intervals are computed}
