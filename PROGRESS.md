@@ -17,7 +17,7 @@ Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted 
 - [x] Train sweep, one model at a time, save to HF, record val bpc + weight size in `results/sweep.csv` (Kaggle T4, 2026-12-12)
 - [x] Fit L(N), compute uncertainty (`results/fit_LN.json`; 5 points, floor c weakly constrained)
 - [x] Re-evaluate v5 with the sweep validation set and bpc definition (`results/v5_eval.csv`)
-- [ ] Choose one definition of N (total or non-embedding) for the paper
+- [x] Choose one definition of N: total parameters (decided 2026-12-14; non-embedding fit only in a footnote)
 - [ ] Choose phone, runtime, quantisation; export model; measure tokens/s and peak memory (>=5 runs)
 - [ ] Fix usability thresholds with justification (before phone testing)
 - [ ] Find device-trend data source; compute forecast interval (partial: GSMA SOMIC 2025 affordability and Android CDD memory floor in `sources/device_sources.md`; no RAM-by-year series yet)
@@ -37,3 +37,4 @@ test split separate from validation; tokens per source; training settings; hardw
 - 2026-12-13: Evaluated `v5/best.pt` with the sweep validation set and bpc definition on Kaggle CPU (`notebooks/03_v5_eval.ipynb`): 1.10391 bpc. s4 re-check 1.09538 matches the sweep (1.09539). `results/v5_eval.csv`.
 - 2026-12-13: Device sources read and noted in `sources/device_sources.md`: GSMA SOMIC 2025 affordability report (p.20) and GSMA press release (21 Oct 2025); Android CDD 9-16 handheld memory minimums are identical (flat floor, not a trend). No RAM-by-year source yet.
 - 2026-12-14: Added `results/`, `sources/` and notebooks 02-03 to the repo; README layout lists `sources/`.
+- 2026-12-14: Decided N = total parameters (embeddings included), because file size and phone memory depend on all weights. Total-N fit (N in millions): a 0.663 +/- 0.010, b 0.388 +/- 0.037, c 0.930 +/- 0.023 bpc, rmse 0.0019; leave-one-out b 0.33-0.44, c 0.89-0.96 (`results/fit_LN.json`).
