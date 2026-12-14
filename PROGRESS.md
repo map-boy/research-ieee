@@ -27,7 +27,7 @@ Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted 
 - [ ] Final check: every number traced to `results/`; rebuild `submission.zip`
 
 ## Open items still marked \tbd in sections/method.tex
-test split separate from validation; tokens per source; training settings; hardware; phone model/runtime/quantisation/repeats; thresholds; device-trend source.
+test split separate from validation; tokens per source; phone model/runtime/quantisation/repeats; thresholds; device-trend source.
 
 ## Log
 - 2026-12-02: Skeleton reviewed; notebook inspected (HF repo contents, model cards for v2-v5). Filled Method Data and Models. Controlled-size training not finished. Added README.md and PROGRESS.md.
@@ -38,3 +38,4 @@ test split separate from validation; tokens per source; training settings; hardw
 - 2026-12-13: Device sources read and noted in `sources/device_sources.md`: GSMA SOMIC 2025 affordability report (p.20) and GSMA press release (21 Oct 2025); Android CDD 9-16 handheld memory minimums are identical (flat floor, not a trend). No RAM-by-year source yet.
 - 2026-12-14: Added `results/`, `sources/` and notebooks 02-03 to the repo; README layout lists `sources/`.
 - 2026-12-14: Decided N = total parameters (embeddings included), because file size and phone memory depend on all weights. Total-N fit (N in millions): a 0.663 +/- 0.010, b 0.388 +/- 0.037, c 0.930 +/- 0.023 bpc, rmse 0.0019; leave-one-out b 0.33-0.44, c 0.89-0.96 (`results/fit_LN.json`).
+- 2026-12-14: method.tex: validation set size, sweep training settings and hardware, bpc definition, N = total parameters, fit procedure. results.tex: Table tab:sweep (s1-s5, v5) and total-N fit with leave-one-out ranges; v5 now quoted as 1.104 bpc on the sweep validation set. All numbers from `results/`. Acknowledgment: AI also drafted the sweep and evaluation notebooks. Test-compiled with pdflatex (no errors or overfull boxes); submission.zip rebuilt.

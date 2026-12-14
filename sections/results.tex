@@ -15,6 +15,31 @@ v5 & 37.6 & 24,000 & 256 & 75.2 & 0.876 \\
 \hline
 \end{tabular}
 \end{table}
-The v5 model used 241.5 million training tokens, compared with 6.6 million for v3, and reached a held-out validation score of 1.102 bpc. Its fixed-sentence score was about 36\% lower than that of v3. Because model size, data, tokenizer and context length changed together, this difference cannot be attributed to any one factor. v5 weights are stored in 16-bit precision, so file sizes are not directly comparable across precisions.
+The v5 model used 241.5 million training tokens, compared with 6.6 million for v3, and reached 1.104 bpc on the validation set used for the controlled sweep (Table~\ref{tab:sweep}). Its fixed-sentence score was about 36\% lower than that of v3. Because model size, data, tokenizer and context length changed together, this difference cannot be attributed to any one factor. v5 weights are stored in 16-bit precision, so file sizes are not directly comparable across precisions.
 
-\tbd{controlled runs at four or more sizes, phone measurements, fit and forecast}
+\subsection{Controlled Sweep}
+Table~\ref{tab:sweep} lists the five sweep models and v5, all scored on the same validation set with the same bpc definition. Quality improves at every size step, from 1.321 bpc at 3.9M parameters to 1.059 bpc at 64.7M, while the 16-bit file grows from 7.8 MB to 129.4 MB. v5 has the same shape and token budget as s4 but scores 0.009 bpc worse (1.104 against 1.095); it was trained separately, before the sweep. Re-scoring s4 on a CPU in 32-bit precision gave 1.09538 bpc against 1.09539 on the GPU, so the evaluation is reproducible to about $10^{-5}$ bpc.
+\begin{table}[ht]
+\caption{Controlled Sweep: Same Tokenizer, Data, Validation Set, Context and Token Budget}
+\label{tab:sweep}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\hline
+Model & Layers & Width & Params (M) & fp16 (MB) & GPU h & bpc \\
+\hline
+s1 & 4 & 128 & 3.89 & 7.8 & 1.01 & 1.321 \\
+s2 & 6 & 256 & 10.93 & 21.9 & 1.45 & 1.191 \\
+s3 & 6 & 384 & 19.94 & 39.9 & 1.90 & 1.136 \\
+s4 & 8 & 512 & 37.60 & 75.2 & 3.03 & 1.095 \\
+s5 & 10 & 640 & 64.70 & 129.4 & 4.54 & 1.059 \\
+\hline
+v5 & 8 & 512 & 37.60 & 75.2 & -- & 1.104 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Scaling Fit}
+Fitting Eq.~\eqref{eq:fit} to the five sweep models gives $a=0.663\pm0.010$, $b=0.388\pm0.037$ and $c=0.930\pm0.023$ bpc, with a root-mean-square residual of 0.0019 bpc. Leaving out one model at a time gives $b$ from 0.33 to 0.44 and $c$ from 0.89 to 0.96 bpc. With five points and three parameters the floor $c$ is only loosely constrained, so extrapolation well beyond 65M parameters is uncertain.\footnote{Using non-embedding parameters instead gives $b=0.142\pm0.030$ and $c=0.73\pm0.10$ bpc, an even less certain floor.}
+
+\tbd{phone measurements, usability thresholds and forecast}
