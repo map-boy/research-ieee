@@ -23,6 +23,7 @@ Contributions: (1) measurements of several from-scratch models on the same data 
 | `refs.bib` | references |
 | `notebooks/` | Colab notebooks (numbered, one job each) |
 | `results/` | raw measurement files (CSV/JSON) that back every number in the paper (create when first result exists) |
+| `sources/` | notes on external sources (device trends, affordability), each with URL and date read |
 | `PROGRESS.md` | status, checklist, dated log |
 | `submission.zip` | rebuilt from `main.tex`, `refs.bib`, `sections` after edits |
 

@@ -1,9 +1,9 @@
 # PROGRESS
 
-_Last updated: 2026-12-02_. Update this file on **every** change (see README rules).
+_Last updated: 2026-12-14_. Update this file on **every** change (see README rules).
 
 ## Status
-Paper skeleton and introduction/related work drafted. Method Data and Models subsections filled from HF model cards. **No controlled sweep, phone measurements, thresholds or forecast yet.** Training of the extra model sizes is not finished.
+Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted (`results/fit_LN.json`); v5 re-evaluated on the same validation set (`results/v5_eval.csv`). **No phone measurements, thresholds or forecast yet.** N definition (total or non-embedding) not chosen yet. Device-trend source still missing: the Android CDD gives only a flat memory floor (`sources/device_sources.md`).
 
 ## Done
 - [x] IEEEtran skeleton, 7 sections, `refs.bib` (5 refs)
@@ -12,13 +12,15 @@ Paper skeleton and introduction/related work drafted. Method Data and Models sub
 - [x] Notebook `notebooks/01_hf_repo_inspect.ipynb` (lists HF repo files and model cards)
 
 ## Next (in order)
-- [ ] Colab recon cell: read `v5/config.json`, `v5/model.py`, dataset repo files, GPU type
-- [ ] Write sweep config: 4+ sizes (about 3M, 8M, 17M, plus new), same tokenizer/data/split/context/token budget
-- [ ] Train sweep, one model at a time, save to HF, record val bpc + weight size in `results/sweep.csv`
-- [ ] Fit L(N), compute uncertainty
+- [x] Recon cell: read `v5/config.json`, `v5/model.py`, dataset repo files, GPU type (done on Kaggle, `notebooks/02_kaggle_sweep.ipynb` cell 2)
+- [x] Write sweep config: 5 sizes s1-s5 (3.9M to 64.7M total params), same tokenizer/data/split/context/token budget (`notebooks/02_kaggle_sweep.ipynb` cell 3)
+- [x] Train sweep, one model at a time, save to HF, record val bpc + weight size in `results/sweep.csv` (Kaggle T4, 2026-12-12)
+- [x] Fit L(N), compute uncertainty (`results/fit_LN.json`; 5 points, floor c weakly constrained)
+- [x] Re-evaluate v5 with the sweep validation set and bpc definition (`results/v5_eval.csv`)
+- [ ] Choose one definition of N (total or non-embedding) for the paper
 - [ ] Choose phone, runtime, quantisation; export model; measure tokens/s and peak memory (>=5 runs)
 - [ ] Fix usability thresholds with justification (before phone testing)
-- [ ] Find device-trend data source; compute forecast interval
+- [ ] Find device-trend data source; compute forecast interval (partial: GSMA SOMIC 2025 affordability and Android CDD memory floor in `sources/device_sources.md`; no RAM-by-year series yet)
 - [x] Related Work v1 (5 verified refs: AfriBERTa, AfroLM, SLM survey, PhoneLM, Densing Law)
 - [ ] More literature: fetch/verify SERENGETI, IrokoBench, AfroXLMR, Kinyarwanda QA/ASR work, MobileLLM/SmolLM, TinyStories follow-ups; devices/RAM trend source
 - [ ] Fill Results, Discussion, Abstract, Conclusion; update Acknowledgment
@@ -30,3 +32,8 @@ test split separate from validation; tokens per source; training settings; hardw
 ## Log
 - 2026-12-02: Skeleton reviewed; notebook inspected (HF repo contents, model cards for v2-v5). Filled Method Data and Models. Controlled-size training not finished. Added README.md and PROGRESS.md.
 - 2026-12-02: Related Work text added; 5 refs added to refs.bib (each page fetched and checked). Not found in search: any from-scratch Kinyarwanda generator measured on a low-cost phone (search-limited claim). SERENGETI page could not be fetched, not yet cited.
+- 2026-12-12: Controlled sweep s1-s5 trained on Kaggle T4 (`notebooks/02_kaggle_sweep.ipynb`): same 24k tokenizer, `corpus_v4`, val-* split, context 256, 510.1M-token budget, seed 1234. s4 and s5 used gradient accumulation 4 (same effective batch). Results copied from HF `sweep/results/sweep.csv` to `results/sweep.csv`.
+- 2026-12-12: Fitted L(N) = a N^-b + c on 5 points, for non-embedding and total N (`results/fit_LN.json`). The floor c is weakly constrained (leave-one-out c 0.65-0.85 for non-embedding N).
+- 2026-12-13: Evaluated `v5/best.pt` with the sweep validation set and bpc definition on Kaggle CPU (`notebooks/03_v5_eval.ipynb`): 1.10391 bpc. s4 re-check 1.09538 matches the sweep (1.09539). `results/v5_eval.csv`.
+- 2026-12-13: Device sources read and noted in `sources/device_sources.md`: GSMA SOMIC 2025 affordability report (p.20) and GSMA press release (21 Oct 2025); Android CDD 9-16 handheld memory minimums are identical (flat floor, not a trend). No RAM-by-year source yet.
+- 2026-12-14: Added `results/`, `sources/` and notebooks 02-03 to the repo; README layout lists `sources/`.
