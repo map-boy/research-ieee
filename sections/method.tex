@@ -8,7 +8,7 @@ For the fit we train five sizes (s1--s5) from scratch in a controlled sweep. All
 \subsection{Measurements}
 Quality is measured in bits per character (bpc) on the whole validation set: the summed next-token negative log-likelihood over non-overlapping 256-token windows, divided by $\ln 2$ and by the number of characters. A per-character score stays comparable if the tokenizer changes. For each model we also record file size and, on the phone, peak memory and tokens per second. \tbd{phone model, runtime, quantisation and number of repeated runs}
 \subsection{Usability Thresholds}
-Thresholds are fixed before testing. \tbd{minimum speed, maximum memory and quality score, with justification}
+Thresholds were fixed on 14 December 2026, before any phone measurement. A model counts as usable on the test phone if (i) it generates at least 5 tokens per second, about 23 characters per second with our tokenizer (4.6 characters per token on the validation set), and shows the first token within 2 s of a 64-token prompt; (ii) the peak memory of the inference process is at most 500 MB, half of the roughly 1.1 GB that was free on the test phone with no app running; and (iii) its validation quality is at most 1.10 bpc, about the level of our best earlier model (v5, 1.104 bpc). \tbd{cite a reading-speed source to support the speed threshold}
 \subsection{Forecast}
 We fit validation loss $L$ against parameter count $N$ as
 \begin{equation}

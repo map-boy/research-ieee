@@ -19,7 +19,7 @@ Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted 
 - [x] Re-evaluate v5 with the sweep validation set and bpc definition (`results/v5_eval.csv`)
 - [x] Choose one definition of N: total parameters (decided 2026-12-14; non-embedding fit only in a footnote)
 - [ ] Choose phone, runtime, quantisation; export model; measure tokens/s and peak memory (>=5 runs)
-- [ ] Fix usability thresholds with justification (before phone testing)
+- [x] Fix usability thresholds with justification (before phone testing): >=5 tokens/s, first token <=2 s after a 64-token prompt, peak memory <=500 MB, validation <=1.10 bpc (approved by author 2026-12-14)
 - [ ] Find device-trend data source; compute forecast interval (partial: GSMA SOMIC 2025 affordability and Android CDD memory floor in `sources/device_sources.md`; no RAM-by-year series yet)
 - [x] Related Work v1 (5 verified refs: AfriBERTa, AfroLM, SLM survey, PhoneLM, Densing Law)
 - [ ] More literature: fetch/verify SERENGETI, IrokoBench, AfroXLMR, Kinyarwanda QA/ASR work, MobileLLM/SmolLM, TinyStories follow-ups; devices/RAM trend source
@@ -39,3 +39,5 @@ test split separate from validation; tokens per source; phone model/runtime/quan
 - 2026-12-14: Added `results/`, `sources/` and notebooks 02-03 to the repo; README layout lists `sources/`.
 - 2026-12-14: Decided N = total parameters (embeddings included), because file size and phone memory depend on all weights. Total-N fit (N in millions): a 0.663 +/- 0.010, b 0.388 +/- 0.037, c 0.930 +/- 0.023 bpc, rmse 0.0019; leave-one-out b 0.33-0.44, c 0.89-0.96 (`results/fit_LN.json`).
 - 2026-12-14: method.tex: validation set size, sweep training settings and hardware, bpc definition, N = total parameters, fit procedure. results.tex: Table tab:sweep (s1-s5, v5) and total-N fit with leave-one-out ranges; v5 now quoted as 1.104 bpc on the sweep validation set. All numbers from `results/`. Acknowledgment: AI also drafted the sweep and evaluation notebooks. Test-compiled with pdflatex (no errors or overfull boxes); submission.zip rebuilt.
+- 2026-12-14: Phones found over adb. Main test phone: Airtel Imagine (MobiWire H5032U), Unisoc SC9863A, 8x Cortex-A55 (4 at 1.2 GHz + 4 at 1.6 GHz), RAM MemTotal 1,939,040 kB (MemAvailable 1,136,976 kB idle), Android 13 Go, ro.config.low_ram=true, 32-bit userspace only (armeabi-v7a), PowerVR GE8322. Reference phone: Google Pixel 5 (SM7250, 2x A76 + 6x A55, MemTotal 7,640,596 kB, Android 14, arm64).
+- 2026-12-14: Usability thresholds fixed by the author BEFORE any phone measurement: >=5 tokens/s generation, first token <=2 s after a 64-token prompt, peak memory <=500 MB, validation <=1.10 bpc. 4.6 characters/token = 16,929,023 val chars / 3,683,209 val tokens. Written into method.tex; reading-speed citation still to find.
