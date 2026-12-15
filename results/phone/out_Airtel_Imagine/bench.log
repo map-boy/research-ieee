@@ -1,0 +1,46 @@
+== pilot: thread count (s3 q4_0) ==
+build_commit,build_number,cpu_info,gpu_info,backends,model_filename,model_type,model_size,model_n_params,n_batch,n_ubatch,n_threads,cpu_mask,cpu_strict,poll,type_k,type_v,n_gpu_layers,n_cpu_moe,split_mode,main_gpu,no_kv_offload,flash_attn,devices,tensor_split,tensor_buft_overrides,load_mode,lazy_mode,embeddings,no_op_offload,no_host,repack,fit_target,fit_min_ctx,n_prompt,n_gen,n_depth,test_time,avg_ns,stddev_ns,avg_ts,stddev_ts
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","1","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","64","0","0","2026-12-15T09:06:00Z","3276649421","4316265","19.532170","0.025728"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","1","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","0","32","0","2026-12-15T09:06:13Z","2677657305","284488","11.950745","0.001227"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","2","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","64","0","0","2026-12-15T09:06:21Z","1660371178","9947609","38.546519","0.230699"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","2","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","0","32","0","2026-12-15T09:06:28Z","1374034230","11311369","23.290132","0.190829"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","4","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","64","0","0","2026-12-15T09:06:32Z","934643037","30841901","68.525532","2.281846"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","4","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","0","32","0","2026-12-15T09:06:36Z","746468743","14612445","42.879564","0.847303"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","8","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","64","0","0","2026-12-15T09:06:38Z","759846551","229561509","89.043277","24.091580"
+"db5c8a0","1","ARMv8 Processor","","CPU","s3-q4_0.gguf","gpt2 ?B Q4_0","16280064","19961856","2048","512","8","0x0","0","50","f16","f16","-1","0","layer","0","0","-1","auto","0.00","none","auto","auto","0","0","0","1","0","0","0","32","0","2026-12-15T09:06:41Z","509577999","24421793","62.890768","2.932929"
+threads=8
+== s1-q4_0.gguf (11:06:43, battery level:100, temp temperature:270) ==
+Max RSS (KiB): 22772
+== s2-q4_0.gguf (11:07:15, battery level:100, temp temperature:281) ==
+Max RSS (KiB): 31920
+== s3-q4_0.gguf (11:07:51, battery level:100, temp temperature:288) ==
+Max RSS (KiB): 48476
+== s4-q4_0.gguf (11:08:31, battery level:100, temp temperature:277) ==
+Max RSS (KiB): 67756
+== s5-q4_0.gguf (11:09:25, battery level:100, temp temperature:292) ==
+Max RSS (KiB): 108584
+== s1-q8_0.gguf (11:10:36, battery level:100, temp temperature:305) ==
+Max RSS (KiB): 23072
+== s2-q8_0.gguf (11:11:07, battery level:100, temp temperature:305) ==
+Max RSS (KiB): 39140
+== s3-q8_0.gguf (11:11:42, battery level:100, temp temperature:286) ==
+Max RSS (KiB): 58316
+== s4-q8_0.gguf (11:12:20, battery level:100, temp temperature:286) ==
+Max RSS (KiB): 97180
+== s5-q8_0.gguf (11:13:08, battery level:100, temp temperature:290) ==
+Max RSS (KiB): 155508
+== s1-f16.gguf (11:14:10, battery level:100, temp temperature:302) ==
+Max RSS (KiB): 22820
+== s2-f16.gguf (11:14:42, battery level:100, temp temperature:307) ==
+Max RSS (KiB): 38352
+== s3-f16.gguf (11:15:15, battery level:100, temp temperature:307) ==
+Max RSS (KiB): 57052
+== s4-f16.gguf (11:15:50, battery level:100, temp temperature:292) ==
+Max RSS (KiB): 94136
+== s5-f16.gguf (11:16:32, battery level:100, temp temperature:295) ==
+Max RSS (KiB): 149856
+== sample generation (s5 q4_0) ==
+Mu Rwanda, abana benshi ntibagira aho baba, ariko hari n'abashobora kuba mu muhanda.
+Mu Rwanda, abana benshi ntibagira aho baba, ariko hari n'abashobora kuba mu muhanda.
+Mu Rwanda,
+ALL DONE -> /data/local/tmp/wandaa/out_Airtel_Imagine

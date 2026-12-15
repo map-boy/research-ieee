@@ -1,0 +1,24 @@
+date=2026-12-15 11:05:59 +0200
+ro.product.manufacturer=MobiWire
+ro.product.model=Airtel Imagine
+ro.soc.model=SC9863A
+ro.build.version.release=13
+ro.build.fingerprint=MobiWire/Airtel_Imagine/H5032U:13/TP1A.220624.014/1753255823:user/release-keys
+ro.product.cpu.abilist=armeabi-v7a,armeabi
+ro.config.low_ram=true
+MemTotal:        1939040 kB
+MemAvailable:    1179616 kB
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  level: 100
+  temperature: 264
+/sys/devices/system/cpu/cpu0 max=1200000 gov=schedutil
+/sys/devices/system/cpu/cpu1 max=1200000 gov=schedutil
+/sys/devices/system/cpu/cpu2 max=1200000 gov=schedutil
+/sys/devices/system/cpu/cpu3 max=1200000 gov=schedutil
+/sys/devices/system/cpu/cpu4 max=1600000 gov=schedutil
+/sys/devices/system/cpu/cpu5 max=1600000 gov=schedutil
+/sys/devices/system/cpu/cpu6 max=1600000 gov=schedutil
+/sys/devices/system/cpu/cpu7 max=1600000 gov=schedutil
+llama.cpp build: version: 1.1.1-dev (build 1, commit db5c8a0)

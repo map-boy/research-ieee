@@ -1,0 +1,10 @@
+Real time (s): 1.232072
+User time (s): 7.314282
+System time (s): 0.116364
+Max RSS (KiB): 22820
+Major faults: 4
+Minor faults: 6037
+File system inputs: 17112
+File system outputs: 8
+Voluntary context switches: 74
+Involuntary context switches: 312
