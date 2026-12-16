@@ -1,9 +1,9 @@
 # PROGRESS
 
-_Last updated: 2026-12-14_. Update this file on **every** change (see README rules).
+_Last updated: 2026-12-16_. Update this file on **every** change (see README rules).
 
 ## Status
-Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted (`results/fit_LN.json`); v5 re-evaluated on the same validation set (`results/v5_eval.csv`). **No phone measurements, thresholds or forecast yet.** N definition (total or non-embedding) not chosen yet. Device-trend source still missing: the Android CDD gives only a flat memory floor (`sources/device_sources.md`).
+Sweep, phone measurements, thresholds and headroom forecast done; all sections written. Open, optional: more literature.
 
 ## Done
 - [x] IEEEtran skeleton, 7 sections, `refs.bib` (5 refs)
@@ -26,9 +26,6 @@ Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted 
 - [x] Fill Results, Discussion, Abstract, Conclusion; update Acknowledgment
 - [x] Final check: every number traced to `results/`; rebuild `submission.zip`
 
-## Open items still marked \tbd in sections/method.tex
-test split separate from validation; tokens per source; phone model/runtime/quantisation/repeats; thresholds; device-trend source.
-
 ## Log
 - 2026-12-02: Skeleton reviewed; notebook inspected (HF repo contents, model cards for v2-v5). Filled Method Data and Models. Controlled-size training not finished. Added README.md and PROGRESS.md.
 - 2026-12-02: Related Work text added; 5 refs added to refs.bib (each page fetched and checked). Not found in search: any from-scratch Kinyarwanda generator measured on a low-cost phone (search-limited claim). SERENGETI page could not be fetched, not yet cited.
@@ -47,3 +44,4 @@ test split separate from validation; tokens per source; phone model/runtime/quan
 - 2026-12-16: method.tex: reading-speed citation added (Brysbaert 2019, J. Mem. Lang. 109, 104047: silent reading 238 wpm non-fiction, 190 studies; checked against the abstract). Author confirmed the headroom reframing of the forecast.
 - 2026-12-16: Tokens per source counted with the v5 tokenizer, same procedure as the sweep notebook (each doc + newline, no special tokens): totals 241,474,519 train / 3,683,210 val, identical to sweep meta.json. `results/corpus_tokens.csv`. method.tex: tokens per source; no separate test set (settings fixed before training, fixed steps, one final validation score, no checkpoint selection). No \tbd markers left in sections/.
 - 2026-12-16: Final check: every number in the phone, forecast and data text generated from `results/` CSVs (gguf_bpc, phone summary, phone_headroom, forecast_bpc, corpus_tokens); no \tbd left; test-compiled (4 pages, no errors or overfull boxes). Introduction contributions stated as done; related work no longer implies the density trend is assumed. Open, optional: more literature (SERENGETI, IrokoBench, AfroXLMR, MobileLLM/SmolLM).
+- 2026-12-16: Fixed extrapolation range, hardware claim in conclusion, threshold timing wording, data percentages.
