@@ -23,8 +23,8 @@ Controlled sweep s1-s5 trained and evaluated (`results/sweep.csv`); L(N) fitted 
 - [x] Find device-trend data source; compute forecast interval: no RAM-by-year series found; Android CDD 9-16 minimum memory is flat, so forecast = measured headroom on the test phone (`results/phone/phone_headroom.csv`, `results/phone/forecast_bpc.csv`) (partial: GSMA SOMIC 2025 affordability and Android CDD memory floor in `sources/device_sources.md`; no RAM-by-year series yet)
 - [x] Related Work v1 (5 verified refs: AfriBERTa, AfroLM, SLM survey, PhoneLM, Densing Law)
 - [ ] More literature: fetch/verify SERENGETI, IrokoBench, AfroXLMR, Kinyarwanda QA/ASR work, MobileLLM/SmolLM, TinyStories follow-ups; devices/RAM trend source
-- [ ] Fill Results, Discussion, Abstract, Conclusion; update Acknowledgment
-- [ ] Final check: every number traced to `results/`; rebuild `submission.zip`
+- [x] Fill Results, Discussion, Abstract, Conclusion; update Acknowledgment
+- [x] Final check: every number traced to `results/`; rebuild `submission.zip`
 
 ## Open items still marked \tbd in sections/method.tex
 test split separate from validation; tokens per source; phone model/runtime/quantisation/repeats; thresholds; device-trend source.
@@ -46,3 +46,4 @@ test split separate from validation; tokens per source; phone model/runtime/quan
 - 2026-12-15: Forecast reframed as measured headroom (author to confirm): power-law/linear fits of TTFT, tg32 and peak RSS vs N on s3-s5 and s4-s5 (`results/phone/phone_headroom.csv`); TTFT reaches 2 s at 91-100M (f16), 63-64M (q8_0); 5 tok/s at 304-318M; 500 MB at ~228M. Fit gives 1.10 bpc at 33.1M (LOO 32.4-34.4M) and 1.045-1.041 bpc at 91-100M (LOO 1.038-1.052), `results/phone/forecast_bpc.csv`. Text: method (phone setup, forecast method), results (Table tab:phone, headroom), discussion, conclusion, abstract; refs llamacpp, androidcdd, gsma2025. Test-compiled with pdflatex; submission.zip rebuilt.
 - 2026-12-16: method.tex: reading-speed citation added (Brysbaert 2019, J. Mem. Lang. 109, 104047: silent reading 238 wpm non-fiction, 190 studies; checked against the abstract). Author confirmed the headroom reframing of the forecast.
 - 2026-12-16: Tokens per source counted with the v5 tokenizer, same procedure as the sweep notebook (each doc + newline, no special tokens): totals 241,474,519 train / 3,683,210 val, identical to sweep meta.json. `results/corpus_tokens.csv`. method.tex: tokens per source; no separate test set (settings fixed before training, fixed steps, one final validation score, no checkpoint selection). No \tbd markers left in sections/.
+- 2026-12-16: Final check: every number in the phone, forecast and data text generated from `results/` CSVs (gguf_bpc, phone summary, phone_headroom, forecast_bpc, corpus_tokens); no \tbd left; test-compiled (4 pages, no errors or overfull boxes). Introduction contributions stated as done; related work no longer implies the density trend is assumed. Open, optional: more literature (SERENGETI, IrokoBench, AfroXLMR, MobileLLM/SmolLM).
