@@ -42,4 +42,38 @@ v5 & 8 & 512 & 37.60 & 75.2 & -- & 1.104 \\
 \subsection{Scaling Fit}
 Fitting Eq.~\eqref{eq:fit} to the five sweep models gives $a=0.663\pm0.010$, $b=0.388\pm0.037$ and $c=0.930\pm0.023$ bpc, with a root-mean-square residual of 0.0019 bpc. Leaving out one model at a time gives $b$ from 0.33 to 0.44 and $c$ from 0.89 to 0.96 bpc. With five points and three parameters the floor $c$ is only loosely constrained, so extrapolation well beyond 65M parameters is uncertain.\footnote{Using non-embedding parameters instead gives $b=0.142\pm0.030$ and $c=0.73\pm0.10$ bpc, an even less certain floor.}
 
-\tbd{phone measurements, usability thresholds and forecast}
+\subsection{Phone Measurements}
+Table~\ref{tab:phone} gives quality, speed and memory for all 15 files on the test phone. Over the 5 repeats the standard deviation is at most 6\% of the mean, except for s2-q4\_0 generation (21\%) and s5-q4\_0 first-token time (18\%). Conversion to GGUF does not change quality: the 16-bit files score within $10^{-5}$ bpc of the values in Table~\ref{tab:sweep}. The 8-bit format adds at most 0.0013 bpc. The 4-bit format adds 0.059 bpc at s1 and 0.006 bpc at s5, and moves s4 from 1.095 to 1.104 bpc, just above the threshold. On this 32-bit phone the 16-bit files process prompts fastest, 2.2 to 3.2 times faster than 4-bit, while 8-bit files generate fastest at every size. Every file generates at 19 tokens/s or more and peaks at 159 MB or less, far inside the 5 tokens/s and 500 MB limits, so quality and first-token time decide which files pass.
+\begin{table}[ht]
+\caption{Phone Results on the Airtel Imagine (llama.cpp, 8 Threads, Mean of 5 Runs)}
+\label{tab:phone}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccccc}
+\hline
+Model & Fmt & MB & bpc & pp64 & tg32 & TTFT (s) & Peak MB & Check \\
+\hline
+s1 & f16 & 8.7 & 1.321 & 2757 & 286.2 & 0.03 & 23 & Q \\
+s1 & q8\_0 & 5.1 & 1.322 & 1488 & 329.5 & 0.05 & 24 & Q \\
+s1 & q4\_0 & 4.7 & 1.380 & 1243 & 306.3 & 0.06 & 23 & Q \\
+s2 & f16 & 22.9 & 1.191 & 764 & 117.7 & 0.09 & 39 & Q \\
+s2 & q8\_0 & 12.7 & 1.192 & 305 & 132.9 & 0.22 & 40 & Q \\
+s2 & q4\_0 & 8.9 & 1.210 & 239 & 64.8 & 0.29 & 33 & Q \\
+s3 & f16 & 41.0 & 1.136 & 374 & 68.6 & 0.18 & 58 & Q \\
+s3 & q8\_0 & 22.4 & 1.136 & 144 & 77.0 & 0.46 & 60 & Q \\
+s3 & q4\_0 & 17.1 & 1.149 & 115 & 62.6 & 0.57 & 50 & Q \\
+s4 & f16 & 76.5 & 1.095 & 123 & 36.8 & 0.56 & 96 & pass \\
+s4 & q8\_0 & 41.4 & 1.096 & 60 & 42.0 & 1.09 & 100 & pass \\
+s4 & q4\_0 & 25.8 & 1.104 & 48 & 24.9 & 1.35 & 69 & Q \\
+s5 & f16 & 130.9 & 1.059 & 60 & 22.2 & 1.13 & 154 & pass \\
+s5 & q8\_0 & 70.4 & 1.059 & 32 & 25.1 & 2.04 & 159 & T \\
+s5 & q4\_0 & 45.8 & 1.065 & 27 & 19.1 & 2.78 & 111 & T \\
+\hline
+\end{tabular}
+\\[2pt] \raggedright pp64, tg32: tokens/s for a 64-token prompt and 32 generated tokens. TTFT: time to first token after a 64-token prompt. Check: Q fails quality ($>1.10$ bpc), T fails first-token time ($>2$ s).
+\end{table}
+Three files meet all four thresholds: s4 in 16-bit and 8-bit, and s5 in 16-bit. The best, s5-f16, reaches 1.059 bpc, generates 22.2 tokens/s (about 100 characters per second), shows the first token after 1.13 s and peaks at 154 MB. s5 in 8-bit and 4-bit miss the 2 s first-token limit with 2.04 s and 2.78 s. All s1--s3 files fail on quality alone.
+
+\subsection{Headroom Forecast}
+Eq.~\eqref{eq:fit} reaches 1.10 bpc at 33.1M parameters (32.4M to 34.4M in the leave-one-out fits), consistent with s4 (37.6M) being the smallest passing size. On the test phone, first-token time is the first limit reached as $N$ grows: for 16-bit files it grows as $N^{1.30}$ to $N^{1.55}$ and reaches 2 s at 91M to 100M parameters, and for 8-bit files at about 63M. Generation would slow to 5 tokens/s only at 304M to 318M parameters (16-bit), and peak memory, about 2.1 MB per million parameters plus 16 to 17 MB, would reach 500 MB at about 228M. At 91M to 100M parameters Eq.~\eqref{eq:fit} predicts 1.045 to 1.041 bpc (1.038 to 1.052 in the leave-one-out fits), compared with 1.059 bpc for s5. These figures extrapolate at most 1.6 times beyond the largest measured model and hold only for this phone, runtime, thread count and prompt length.

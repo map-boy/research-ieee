@@ -1,0 +1,13 @@
+quantity,format,fit_points,form,slope_or_exponent,intercept,N_at_limit_M,limit
+ttft_s,f16,s3-s5,power,1.548,0.001863,90.7,2
+tg32_tps,f16,s3-s5,power,-0.96,1206.854,304.0,5
+peak_rss_mb,f16,s3-s5,linear,2.123,16.25,227.8,500
+ttft_s,f16,s4-s5,power,1.304,0.004917,100.2,2
+tg32_tps,f16,s4-s5,power,-0.935,1093.879,318.3,5
+peak_rss_mb,f16,s4-s5,linear,2.107,17.17,229.2,500
+ttft_s,q8_0,s3-s5,power,1.268,0.01053,62.6,2
+tg32_tps,q8_0,s3-s5,power,-0.951,1326.429,353.0,5
+peak_rss_mb,q8_0,s3-s5,linear,2.221,15.62,218.1,500
+ttft_s,q8_0,s4-s5,power,1.163,0.015977,63.5,2
+tg32_tps,q8_0,s4-s5,power,-0.945,1293.181,357.5,5
+peak_rss_mb,q8_0,s4-s5,linear,2.203,16.67,219.4,500

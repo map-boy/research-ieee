@@ -1,0 +1,4 @@
+quantity,N_M,value,loo_min,loo_max
+bpc_at_N,91.0,1.0447,1.0426,1.0521
+bpc_at_N,100.0,1.0406,1.0384,1.0484
+N_at_1.10_bpc,,33.1,32.4,34.4
