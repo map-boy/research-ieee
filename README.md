@@ -40,3 +40,4 @@ Rebuild zip (PowerShell): `Compress-Archive -Path main.tex,refs.bib,sections -De
 3. Phone measurements: tokens/s, peak memory, file size, repeated runs, quantisation, on one named low-cost Android phone.
 4. Fix thresholds before testing; forecast with a cited device-trend source.
 5. Fill Results, Discussion, Abstract, Conclusion only from measured data; update the Acknowledgment if more AI-drafted text is added.
+Paper: https://doi.org/10.5281/zenodo.25576265
