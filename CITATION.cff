@@ -10,4 +10,7 @@ authors:
 doi: 10.5281/zenodo.25576265
 date-released: 2026-12-23
 repository-code: "https://github.com/map-boy/research-ieee"
-license: MIT
+license: MITidentifiers:
+  - type: doi
+    value: 10.5281/zenodo.25577966
+    description: "Code and data archive (v1.0.1)"

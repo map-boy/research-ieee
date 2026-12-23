@@ -55,3 +55,4 @@ Sweep, phone measurements, thresholds and headroom forecast done; all sections w
 - [ ] Public repo (secrets scan of tracked files clean 2026-12-23; history scan pending), Zenodo software DOI
 - [ ] Lecturer review, then African/low-resource NLP workshop
 - 2026-12-23: v1 published on Zenodo and linked on ORCID. Added LICENSE (MIT), CITATION.cff.
+- 2026-12-23: Repo public, release v1.0.1 archived on Zenodo, software doi 10.5281/zenodo.25577966. Linked in README and CITATION.cff.

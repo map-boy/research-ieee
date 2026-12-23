@@ -43,3 +43,5 @@ Rebuild zip (PowerShell): `Compress-Archive -Path main.tex,refs.bib,sections -De
 Paper: https://doi.org/10.5281/zenodo.25576265
 
 Paper: https://doi.org/10.5281/zenodo.25576265
+
+Code and data: https://doi.org/10.5281/zenodo.25577966
