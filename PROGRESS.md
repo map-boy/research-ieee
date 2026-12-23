@@ -45,3 +45,13 @@ Sweep, phone measurements, thresholds and headroom forecast done; all sections w
 - 2026-12-16: Tokens per source counted with the v5 tokenizer, same procedure as the sweep notebook (each doc + newline, no special tokens): totals 241,474,519 train / 3,683,210 val, identical to sweep meta.json. `results/corpus_tokens.csv`. method.tex: tokens per source; no separate test set (settings fixed before training, fixed steps, one final validation score, no checkpoint selection). No \tbd markers left in sections/.
 - 2026-12-16: Final check: every number in the phone, forecast and data text generated from `results/` CSVs (gguf_bpc, phone summary, phone_headroom, forecast_bpc, corpus_tokens); no \tbd left; test-compiled (4 pages, no errors or overfull boxes). Introduction contributions stated as done; related work no longer implies the density trend is assumed. Open, optional: more literature (SERENGETI, IrokoBench, AfroXLMR, MobileLLM/SmolLM).
 - 2026-12-16: Fixed extrapolation range, hardware claim in conclusion, threshold timing wording, data percentages.
+
+## v2 plan (started 2026-12-23; v1 published: doi 10.5281/zenodo.25576265)
+- [ ] Out-of-sample check: train one ~95M model, same recipe, compare with forecast 1.0447-1.0406 bpc at 91-100M
+- [ ] Seeds: s1-s4 with 2 more seeds (about 7.4 T4 hours per seed), then s5; report mean +/- SD, refit L(N)
+- [ ] Separate test split; check v5 training docs vs val overlap
+- [ ] More phones: Pixel 5 (arm64) and 1-2 low-end phones, same llama-bench protocol (no device connected 2026-12-23)
+- [ ] Literature: SERENGETI, IrokoBench, AfroXLMR, MobileLLM/SmolLM, Kinyarwanda QA/ASR
+- [ ] Public repo (secrets scan of tracked files clean 2026-12-23; history scan pending), Zenodo software DOI
+- [ ] Lecturer review, then African/low-resource NLP workshop
+- 2026-12-23: v1 published on Zenodo and linked on ORCID. Added LICENSE (MIT), CITATION.cff.

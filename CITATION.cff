@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "When Will Small Kinyarwanda Language Models Be Practical on Affordable Phones? A Measurement-Based Forecast"
+type: article
+authors:
+  - family-names: MUGISHA
+    given-names: Alain Paisible
+    orcid: "https://orcid.org/0009-0009-2351-4470"
+    affiliation: "VAF Ubwenge Tech"
+doi: 10.5281/zenodo.25576265
+date-released: 2026-12-23
+repository-code: "https://github.com/map-boy/research-ieee"
+license: MIT
